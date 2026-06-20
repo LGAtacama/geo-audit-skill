@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auditoría GEO — {{BRAND}}</title>
+<style>
+  :root {
+    --green: #16a34a;
+    --green-bg: #dcfce7;
+    --green-border: #86efac;
+    --yellow: #d97706;
+    --yellow-bg: #fef3c7;
+    --yellow-border: #fcd34d;
+    --red: #dc2626;
+    --red-bg: #fee2e2;
+    --red-border: #fca5a5;
+    --dark: #111827;
+    --medium: #6b7280;
+    --light: #f9fafb;
+    --card: #ffffff;
+    --border: #e5e7eb;
+    --accent: #4f46e5;
+    --accent-light: #eef2ff;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4338ca 100%);
+    color: white;
+    padding: 40px 24px 48px;
+  }
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .brand-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-badge .icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+  .brand-badge h1 { font-size: 20px; font-weight: 700; }
+  .brand-badge p { font-size: 13px; opacity: 0.75; margin-top: 2px; }
+  .header-meta {
+    font-size: 13px;
+    opacity: 0.7;
+    text-align: right;
+  }
+
+  /* SCORE HERO */
+  .score-hero {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .score-circle {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    flex-shrink: 0;
+  }
+  .score-circle svg { transform: rotate(-90deg); }
+  .score-circle .track { fill: none; stroke: rgba(255,255,255,0.15); stroke-width: 10; }
+  .score-circle .fill-excellent { fill: none; stroke: #34d399; stroke-width: 10; stroke-linecap: round; }
+  .score-circle .fill-good { fill: none; stroke: #60a5fa; stroke-width: 10; stroke-linecap: round; }
+  .score-circle .fill-moderate { fill: none; stroke: #fbbf24; stroke-width: 10; stroke-linecap: round; }
+  .score-circle .fill-low { fill: none; stroke: #f97316; stroke-width: 10; stroke-linecap: round; }
+  .score-circle .fill-critical { fill: none; stroke: #f87171; stroke-width: 10; stroke-linecap: round; }
+  .score-number {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+  .score-number .num {
+    display: block;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1;
+    color: white;
+  }
+  .score-number .total {
+    font-size: 12px;
+    opacity: 0.7;
+    color: white;
+  }
+  .score-details h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .score-details .level-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .level-excellent { background: rgba(52,211,153,0.2); color: #34d399; }
+  .level-good { background: rgba(96,165,250,0.2); color: #93c5fd; }
+  .level-moderate { background: rgba(251,191,36,0.2); color: #fbbf24; }
+  .level-low { background: rgba(249,115,22,0.2); color: #fb923c; }
+  .level-critical { background: rgba(248,113,113,0.2); color: #f87171; }
+  .score-details p { font-size: 14px; opacity: 0.8; max-width: 500px; }
+
+  /* MAIN CONTENT */
+  .main {
+    max-width: 960px;
+    margin: -20px auto 0;
+    padding: 0 24px 60px;
+  }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 32px;
+  }
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--medium);
+    margin-bottom: 16px;
+    padding-top: 8px;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  /* PILLARS GRID */
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+  }
+  .pillar-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    transition: transform 0.15s;
+  }
+  .pillar-card:hover { transform: translateY(-2px); }
+  .pillar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .pillar-icon { font-size: 22px; }
+  .pillar-weight {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--medium);
+    background: var(--light);
+    padding: 2px 7px;
+    border-radius: 10px;
+  }
+  .pillar-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .pillar-score-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .pillar-score {
+    font-size: 26px;
+    font-weight: 800;
+  }
+  .pillar-bar {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .pillar-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.5s ease;
+  }
+  .pillar-issues {
+    font-size: 12px;
+    color: var(--medium);
+    line-height: 1.4;
+  }
+
+  /* Semaphore colors */
+  .green .pillar-score { color: var(--green); }
+  .green .pillar-bar-fill { background: var(--green); }
+  .green .semaphore { color: var(--green); }
+  .yellow .pillar-score { color: var(--yellow); }
+  .yellow .pillar-bar-fill { background: var(--yellow); }
+  .yellow .semaphore { color: var(--yellow); }
+  .red .pillar-score { color: var(--red); }
+  .red .pillar-bar-fill { background: var(--red); }
+  .red .semaphore { color: var(--red); }
+
+  /* STATUS BADGES */
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .status-ok { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+  .status-warn { background: var(--yellow-bg); color: var(--yellow); border: 1px solid var(--yellow-border); }
+  .status-fail { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+
+  /* EXECUTIVE SUMMARY */
+  .summary-card {
+    background: var(--accent-light);
+    border: 1px solid #c7d2fe;
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .summary-card p {
+    color: #3730a3;
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+  .summary-card p:last-child { margin-bottom: 0; }
+
+  /* TABLES */
+  .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  thead tr {
+    background: var(--light);
+    border-bottom: 1px solid var(--border);
+  }
+  thead th {
+    padding: 12px 14px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--medium);
+    white-space: nowrap;
+  }
+  tbody tr { border-bottom: 1px solid var(--border); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: #f8f8ff; }
+  tbody td { padding: 11px 14px; vertical-align: top; }
+  .td-query { font-size: 13px; color: var(--dark); max-width: 260px; }
+  .td-group {
+    display: inline-block;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 24px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .group-a { background: #dbeafe; color: #1d4ed8; }
+  .group-b { background: #f3e8ff; color: #7c3aed; }
+  .group-c { background: #fce7f3; color: #be185d; }
+  .dot-yes { color: var(--green); font-size: 16px; }
+  .dot-no { color: var(--red); font-size: 16px; }
+  .pos-badge {
+    display: inline-block;
+    width: 28px; height: 22px;
+    border-radius: 5px;
+    text-align: center;
+    line-height: 22px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .pos-1 { background: #fef3c7; color: #d97706; }
+  .pos-2, .pos-3 { background: #dcfce7; color: #16a34a; }
+  .pos-4, .pos-5 { background: #e0e7ff; color: #4338ca; }
+  .pos-none { background: var(--light); color: var(--medium); }
+  .domains-list { font-size: 12px; color: var(--medium); }
+
+  /* COMPETITIVE TABLE */
+  .comp-rank {
+    font-size: 18px;
+    font-weight: 800;
+    width: 28px;
+    text-align: center;
+  }
+  .comp-rank-1 { color: #d97706; }
+  .comp-rank-2 { color: #6b7280; }
+  .comp-rank-3 { color: #92400e; }
+  .share-bar-wrap { display: flex; align-items: center; gap: 8px; }
+  .share-bar {
+    flex: 1;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    max-width: 100px;
+    overflow: hidden;
+  }
+  .share-bar-fill { height: 100%; border-radius: 4px; background: var(--accent); }
+  .share-pct { font-size: 13px; font-weight: 700; color: var(--dark); white-space: nowrap; }
+  .is-brand { background: var(--accent-light) !important; }
+  .is-brand td { font-weight: 600; }
+
+  /* RECOMMENDATIONS */
+  .reco-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 600px) { .reco-grid { grid-template-columns: 1fr; } }
+  .reco-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .reco-card h3 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .reco-card ul { list-style: none; }
+  .reco-card ul li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    display: flex;
+    gap: 10px;
+    line-height: 1.45;
+  }
+  .reco-card ul li:last-child { border-bottom: none; }
+  .reco-card ul li .num {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  .quick-wins-card .num { background: var(--green); }
+
+  /* TECHNICAL DETAILS */
+  .tech-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 600px) { .tech-grid { grid-template-columns: 1fr; } }
+  .tech-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .tech-item h4 {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--dark);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .tech-item p {
+    font-size: 13px;
+    color: var(--medium);
+    line-height: 1.5;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 32px 24px;
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--medium);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 480px) {
+    .header { padding: 28px 16px 36px; }
+    .main { padding: 0 16px 40px; }
+    .pillars-grid { grid-template-columns: 1fr 1fr; }
+    .score-hero { gap: 20px; }
+    .score-circle { width: 90px; height: 90px; }
+    .score-details h2 { font-size: 22px; }
+    .header-meta { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="brand-badge">
+        <div class="icon">🔍</div>
+        <div>
+          <h1>Auditoría GEO</h1>
+          <p>Generative Engine Optimization</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <strong>{{URL}}</strong><br>
+        {{CIUDAD}} · {{DATE}}
+      </div>
+    </div>
+
+    <div class="score-hero">
+      <div class="score-circle">
+        <svg viewBox="0 0 120 120" width="120" height="120">
+          <circle class="track" cx="60" cy="60" r="50"/>
+          <circle class="fill-{{GLOBAL_CLASS}}" cx="60" cy="60" r="50"
+            stroke-dasharray="{{SCORE_DASH}} 314"
+            stroke-dashoffset="0"/>
+        </svg>
+        <div class="score-number">
+          <span class="num">{{GLOBAL_SCORE}}</span>
+          <span class="total">/100</span>
+        </div>
+      </div>
+      <div class="score-details">
+        <h2>{{BRAND}}</h2>
+        <span class="level-badge level-{{GLOBAL_CLASS}}">{{GLOBAL_LEVEL}}</span>
+        <p>{{EXECUTIVE_HEADLINE}}</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- GEO INTRO (explicación para no especialistas) -->
+  <section class="section" style="margin-top:32px;">
+    <div class="section-title">¿Qué es GEO y por qué importa?</div>
+    <div class="card" style="line-height:1.7;">
+      <p style="margin-bottom:14px;"><strong>GEO</strong> (Generative Engine Optimization, u <em>optimización para motores de IA generativa</em>) es el conjunto de técnicas que hacen que un negocio <strong>aparezca recomendado cuando una persona le pregunta a una inteligencia artificial</strong> — como ChatGPT, Gemini, Perplexity, Copilot o los resúmenes con IA de Google.</p>
+      <p style="margin-bottom:14px;">Cada vez más personas, en lugar de buscar en Google y revisar 10 enlaces, simplemente le preguntan a una IA: <em>"{{INTRO_QUERY_EXAMPLE}}"</em>. La IA responde con un puñado de nombres concretos. <strong>Si tu negocio no está en esa respuesta, simplemente no existe para ese cliente.</strong> El GEO mide y mejora la probabilidad de que tu marca sea uno de esos nombres recomendados.</p>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0;">
+        <div style="background:var(--light);border-radius:10px;padding:14px 16px;">
+          <div style="font-weight:700;font-size:13px;margin-bottom:6px;">🎯 ¿Para qué sirve?</div>
+          <div style="font-size:13px;color:var(--medium);">Para que, cuando un cliente potencial le pregunte a una IA por un servicio que tú ofreces, la IA te mencione y recomiende — captando clientes antes que la competencia.</div>
+        </div>
+        <div style="background:var(--light);border-radius:10px;padding:14px 16px;">
+          <div style="font-weight:700;font-size:13px;margin-bottom:6px;">💡 ¿En qué se diferencia del SEO?</div>
+          <div style="font-size:13px;color:var(--medium);">El SEO busca aparecer en la lista de resultados de Google. El GEO busca ser <em>la respuesta</em> que la IA entrega directamente. Se complementan: muchas señales sirven para ambos.</div>
+        </div>
+      </div>
+
+      <div style="font-weight:700;font-size:13px;margin-bottom:8px;">Beneficios concretos para el negocio:</div>
+      <ul style="margin:0 0 14px 20px;font-size:14px;color:#374151;">
+        <li style="margin-bottom:6px;"><strong>Más clientes nuevos</strong> que descubren el negocio justo en el momento en que están decidiendo dónde comprar o atenderse.</li>
+        <li style="margin-bottom:6px;"><strong>Una ventaja temprana:</strong> muy pocos negocios locales trabajan su GEO hoy. Quien se adelante, gana la recomendación de la IA por defecto.</li>
+        <li style="margin-bottom:6px;"><strong>Visibilidad que no se "arrienda":</strong> a diferencia de la publicidad pagada, las mejoras de GEO (reseñas, contenido, datos estructurados) son un activo propio que sigue trabajando sin pagar por cada clic.</li>
+        <li><strong>Mejor reputación digital:</strong> casi todo lo que mejora el GEO (reseñas, información clara, prueba social) también genera más confianza en cualquier persona que te encuentre.</li>
+      </ul>
+
+      <p style="font-size:13px;color:var(--medium);background:var(--accent-light);border-radius:8px;padding:12px 14px;margin:0;"><strong>Este informe</strong> mide hoy qué tan visible es {{BRAND}} para estos motores de IA, lo compara con la competencia local, y entrega un plan concreto y priorizado para mejorar — desde acciones simples de esta semana hasta proyectos a 90 días.</p>
+    </div>
+  </section>
+
+  <!-- PILLARS -->
+  <section class="section">
+    <div class="section-title">Desglose por pilar</div>
+    <div class="pillars-grid">
+
+      <div class="pillar-card {{A1_CLASS}}">
+        <div class="pillar-header">
+          <span class="pillar-icon">⚙️</span>
+          <span class="pillar-weight">20%</span>
+        </div>
+        <div class="pillar-name">Acceso técnico</div>
+        <div class="pillar-score-row">
+          <span class="pillar-score">{{A1_SCORE}}</span>
+          <div class="pillar-bar"><div class="pillar-bar-fill" style="width:{{A1_SCORE}}%"></div></div>
+        </div>
+        <div class="pillar-issues">{{A1_ISSUES}}</div>
+      </div>
+
+      <div class="pillar-card {{A2_CLASS}}">
+        <div class="pillar-header">
+          <span class="pillar-icon">📝</span>
+          <span class="pillar-weight">25%</span>
+        </div>
+        <div class="pillar-name">Contenido y citabilidad</div>
+        <div class="pillar-score-row">
+          <span class="pillar-score">{{A2_SCORE}}</span>
+          <div class="pillar-bar"><div class="pillar-bar-fill" style="width:{{A2_SCORE}}%"></div></div>
+        </div>
+        <div class="pillar-issues">{{A2_ISSUES}}</div>
+      </div>
+
+      <div class="pillar-card {{A3_CLASS}}">
+        <div class="pillar-header">
+          <span class="pillar-icon">🏛️</span>
+          <span class="pillar-weight">20%</span>
+        </div>
+        <div class="pillar-name">Autoridad y entidad</div>
+        <div class="pillar-score-row">
+          <span class="pillar-score">{{A3_SCORE}}</span>
+          <div class="pillar-bar"><div class="pillar-bar-fill" style="width:{{A3_SCORE}}%"></div></div>
+        </div>
+        <div class="pillar-issues">{{A3_ISSUES}}</div>
+      </div>
+
+      <div class="pillar-card {{A4_CLASS}}">
+        <div class="pillar-header">
+          <span class="pillar-icon">🤖</span>
+          <span class="pillar-weight">25%</span>
+        </div>
+        <div class="pillar-name">Visibilidad en IA</div>
+        <div class="pillar-score-row">
+          <span class="pillar-score">{{A4_SCORE}}</span>
+          <div class="pillar-bar"><div class="pillar-bar-fill" style="width:{{A4_SCORE}}%"></div></div>
+        </div>
+        <div class="pillar-issues">{{A4_ISSUES}}</div>
+      </div>
+
+      <div class="pillar-card {{A5_CLASS}}">
+        <div class="pillar-header">
+          <span class="pillar-icon">🏆</span>
+          <span class="pillar-weight">10%</span>
+        </div>
+        <div class="pillar-name">Posición competitiva</div>
+        <div class="pillar-score-row">
+          <span class="pillar-score">{{A5_SCORE}}</span>
+          <div class="pillar-bar"><div class="pillar-bar-fill" style="width:{{A5_SCORE}}%"></div></div>
+        </div>
+        <div class="pillar-issues">{{A5_ISSUES}}</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EXECUTIVE SUMMARY -->
+  <section class="section">
+    <div class="section-title">Resumen ejecutivo</div>
+    <div class="summary-card">
+      {{EXECUTIVE_SUMMARY}}
+    </div>
+  </section>
+
+  <!-- TECHNICAL STATUS QUICK VIEW -->
+  <section class="section">
+    <div class="section-title">Estado técnico clave</div>
+    <div class="tech-grid">
+      <div class="tech-item">
+        <h4>⚙️ Crawlers IA en robots.txt</h4>
+        <p>{{ROBOTS_STATUS}}</p>
+      </div>
+      <div class="tech-item">
+        <h4>📋 llms.txt</h4>
+        <p>{{LLMS_STATUS}}</p>
+      </div>
+      <div class="tech-item">
+        <h4>🏷️ Schema JSON-LD</h4>
+        <p>{{SCHEMA_STATUS}}</p>
+      </div>
+      <div class="tech-item">
+        <h4>📍 Google Business Profile</h4>
+        <p>{{GBP_STATUS}}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUERIES TABLE -->
+  <section class="section">
+    <div class="section-title">
+      Consultas de prueba — Citation share: {{QUERIES_HIT}}/{{QUERIES_TOTAL}} ({{CITATION_SHARE}}%)
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Consulta</th>
+            <th>Tipo</th>
+            <th>¿Aparece?</th>
+            <th>Posición</th>
+            <th>Dominan</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{QUERIES_ROWS}}
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12px;color:#6b7280;margin-top:8px;">
+      Tipo A = Informacional · B = Comercial · C = Recomendación directa
+    </p>
+  </section>
+
+  <!-- COMPETITIVE TABLE -->
+  <section class="section">
+    <div class="section-title">Análisis competitivo — Citation share comparado</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Marca</th>
+            <th>Citation share</th>
+            <th>Ventaja principal</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{COMPETITOR_ROWS}}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- RECOMMENDATIONS -->
+  <section class="section">
+    <div class="section-title">Plan de acción</div>
+    <div class="reco-grid">
+
+      <div class="reco-card quick-wins-card">
+        <h3>
+          <span style="color:var(--green)">⚡</span>
+          Quick Wins — esta semana
+        </h3>
+        <ul>
+          {{QUICK_WINS_ITEMS}}
+        </ul>
+      </div>
+
+      <div class="reco-card">
+        <h3>
+          <span style="color:var(--accent)">🎯</span>
+          Estratégico — 30-90 días
+        </h3>
+        <ul>
+          {{STRATEGIC_ITEMS}}
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>Auditoría GEO generada por Claude Code · {{DATE}} · <strong>{{BRAND}}</strong> — <a href="{{URL}}" style="color:var(--accent);text-decoration:none;">{{URL}}</a></p>
+  <p style="margin-top:4px;">GEO = Generative Engine Optimization · Metodología basada en investigación de Princeton/Georgia Tech (2023) y práctica de campo 2024-2025</p>
+</footer>
+
+<!-- Score dash calculation note for Claude:
+  SCORE_DASH = round(GLOBAL_SCORE * 3.14)
+  e.g., score 67 → dash = 210
+-->
+
+</body>
+</html>
